@@ -36,7 +36,11 @@ const sq = {
         eyebrow: 'Së shpejti',
         tag: 'Në prodhim',
         body: 'Vazhdimi i Ego. Premiera në shtator 2026 — biletat tashmë në shitje.',
-        cta: 'Shiko datat'
+        cta: 'Shiko datat',
+        tagline: 'Dashuria ka një çmim!',
+        poster: 'Posteri zyrtar',
+        latest: 'Filmi i fundit',
+        latestCta: 'Shiko'
     },
     tickets: {
         eyebrow: 'Bileta',
@@ -165,7 +169,11 @@ const en: typeof sq = {
         eyebrow: 'Coming soon',
         tag: 'In production',
         body: 'The sequel to Ego. Premiering September 2026 — tickets now on sale.',
-        cta: 'See dates'
+        cta: 'See dates',
+        tagline: 'Dashuria ka një çmim!',
+        poster: 'Official poster',
+        latest: 'Latest film',
+        latestCta: 'View'
     },
     tickets: {
         eyebrow: 'Tickets',

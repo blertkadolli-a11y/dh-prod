@@ -44,18 +44,20 @@ export const Upcoming: FC = (): ReactNode => {
         >
             <SectionHeader index={sectionIndex('upcoming')} eyebrow={t.upcoming.eyebrow} className='upcoming-item' />
 
-            <div className='mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16'>
+            <div className='mt-10 grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-20'>
                 <div className='flex flex-col gap-6'>
                     <span className='upcoming-item type-meta w-fit border border-primary px-3 py-1.5 text-primary-bright'>
                         {t.upcoming.tag}
                     </span>
 
-                    <h2 ref={titleRef} className='upcoming-item type-display text-[clamp(4rem,16vw,14rem)] text-foreground'>
+                    <h2 ref={titleRef} className='upcoming-item type-display text-[clamp(3.5rem,13vw,11rem)] text-foreground'>
                         {upcoming.title}
                     </h2>
-                </div>
 
-                <div className='flex flex-col gap-6'>
+                    <p className='upcoming-item type-meta text-primary-bright'>
+                        {t.upcoming.tagline}
+                    </p>
+
                     <p className='upcoming-item max-w-[42ch] text-base leading-relaxed text-foreground/65'>
                         {t.upcoming.body}
                     </p>
@@ -66,6 +68,35 @@ export const Upcoming: FC = (): ReactNode => {
                         </Action>
                     </div>
                 </div>
+
+                {/* Official poster. Rendered at the artwork's own 4035:5949 rather
+                    than a rounded 2:3 — the credit block runs to the very bottom
+                    edge, so even a few per cent of crop would clip the names.
+                    Intrinsic width/height keep the space reserved while it loads. */}
+                <figure className='upcoming-item m-0 flex flex-col items-start gap-3 lg:items-end'>
+                    <div className='group relative w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card lg:max-w-none'>
+                        <img
+                            src='/ego2-poster.jpg'
+                            alt={`${upcoming.title} — ${t.upcoming.poster}`}
+                            loading='lazy'
+                            width={4035}
+                            height={5949}
+                            decoding='async'
+                            className='h-auto w-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.03] motion-reduce:transition-none'
+                        />
+
+                        {/* Ties the poster to the page's own grade rather than
+                            leaving it sitting on the background as a flat rectangle. */}
+                        <div
+                            aria-hidden='true'
+                            className='pointer-events-none absolute inset-0 bg-gradient-to-t from-background/45 via-transparent to-transparent'
+                        />
+                    </div>
+
+                    <figcaption className='type-meta text-foreground/40'>
+                        {t.upcoming.poster}
+                    </figcaption>
+                </figure>
             </div>
         </section>
     )

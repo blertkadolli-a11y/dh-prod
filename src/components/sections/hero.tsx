@@ -11,8 +11,8 @@ import { brand } from '@/constants/site'
 import { DURATION, EASE, STAGGER } from '@/constants/motion'
 import { HERO_START } from '@/constants/intro'
 
-/** Ego (2023) — the most recent feature. Doubles as the hero plate. */
-const HERO_STILL = '/stills/ego.jpg'
+/** Official Ego 2 banner — the latest film, and the hero's visual. */
+const HERO_STILL = '/ego2-banner.jpg'
 
 
 export const Hero: FC = (): ReactNode => {
@@ -143,23 +143,26 @@ export const Hero: FC = (): ReactNode => {
                 ref={plateRef}
                 // Offset clear of the fixed header on touch (measured 85px tall),
                 // otherwise the logo and menu sit directly over his face.
-                className='absolute inset-x-0 top-24 aspect-video will-change-transform lg:top-auto lg:-inset-8 lg:aspect-auto'
+                className='absolute inset-x-0 top-24 aspect-[1206/504] will-change-transform lg:top-28 lg:mx-12'
             >
               <div ref={plateInnerRef} className='absolute inset-0 will-change-transform'>
+                {/* `contain`, not `cover`. The banner is a wide lockup — face on
+                    the left, logo and tagline on the right — so any crop loses
+                    part of it. Contain shows the whole artwork at every width and
+                    the letterboxing reads as intentional on a dark cinema page.
+                    It is also left at full brightness: this is the headline
+                    artwork now, not a texture behind the name. */}
                 <img
                     src={HERO_STILL}
-                    alt=''
-                    aria-hidden='true'
+                    alt='Ego 2 — Dashuria ka një çmim!'
                     fetchPriority='high'
-                    // Brighter on touch, where the plate is a feature rather than
-                    // a texture sitting behind the headline.
-                    className='h-full w-full object-cover opacity-90 grayscale-[0.35] lg:opacity-40 lg:grayscale-[0.7]'
+                    className='h-full w-full object-contain object-center'
                 />
-                {/* Fades the band into the page below it on touch; on desktop it
-                    is the scrim that keeps the headline legible. */}
+                {/* Only a soft fade at the very bottom, carrying the artwork into
+                    the headline beneath it. */}
                 <div
                     aria-hidden='true'
-                    className='absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent lg:via-background/85 lg:to-background/40'
+                    className='absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background to-transparent'
                 />
                 {/* Crimson bloom, low opacity — colour in the frame without tinting the whole plate. */}
                 <div
