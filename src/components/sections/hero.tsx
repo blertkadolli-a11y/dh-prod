@@ -130,53 +130,66 @@ export const Hero: FC = (): ReactNode => {
         <section
             ref={sectionRef}
             id='hero'
-            className='bg-grain relative flex h-svh flex-col justify-end overflow-hidden bg-background'
+            className='bg-grain relative flex h-svh flex-col overflow-hidden bg-background'
         >
-            {/* On a phone the viewport is ~0.46:1 while the still is 16:9, so a
-                full-bleed object-cover threw away 74% of the frame's width — and
-                because he stands in the left third, the surviving strip landed on
-                smoke rather than on him. Below lg the plate is therefore its own
-                16:9 band at the top of the hero: the whole shot is visible, and
-                the name sits beneath it. From lg the viewport is wide enough for
-                the original full-bleed treatment. */}
-            <div
-                ref={plateRef}
-                // Offset clear of the fixed header on touch (measured 85px tall),
-                // otherwise the logo and menu sit directly over his face.
-                className='absolute inset-x-0 top-24 aspect-[1206/504] will-change-transform lg:top-28 lg:mx-12'
-            >
-              <div ref={plateInnerRef} className='absolute inset-0 will-change-transform'>
-                {/* `contain`, not `cover`. The banner is a wide lockup — face on
-                    the left, logo and tagline on the right — so any crop loses
-                    part of it. Contain shows the whole artwork at every width and
-                    the letterboxing reads as intentional on a dark cinema page.
-                    It is also left at full brightness: this is the headline
-                    artwork now, not a texture behind the name. */}
-                <img
-                    src={HERO_STILL}
-                    alt='Ego 2 — Dashuria ka një çmim!'
-                    fetchPriority='high'
-                    className='h-full w-full object-contain object-center'
-                />
-                {/* Only a soft fade at the very bottom, carrying the artwork into
-                    the headline beneath it. */}
+            {/* The banner is white-background artwork on a dark page, so the type
+                can never sit on top of it: measured at 1440x900, the role column
+                straddled the artwork's bottom edge — half the list on white, half
+                on black, unreadable in either colour.
+
+                The plate is therefore in flow rather than absolute, taking the
+                space the type does not use (`flex-1` + `min-h-0`). A fixed svh
+                cap was tried first and still collided at 1024x700, because the
+                type block grows as a share of a shorter viewport while a fixed
+                cap does not. Sizing off the leftover space makes the overlap
+                structurally impossible at any height.
+
+                Below lg it stays a full-bleed band under the fixed header
+                (measured 85px tall); from lg it is height-driven and left-aligned
+                to the headline. */}
+            <div className='flex min-h-0 flex-1 items-start justify-center pb-8 pt-24 lg:items-center lg:justify-start lg:px-12 lg:pb-12 lg:pt-28'>
                 <div
-                    aria-hidden='true'
-                    className='absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background to-transparent'
-                />
-                {/* Crimson bloom, low opacity — colour in the frame without tinting the whole plate. */}
-                <div
-                    aria-hidden='true'
-                    className='absolute -left-1/4 top-1/4 h-[60vh] w-[60vh] rounded-full bg-primary/12 blur-[120px]'
-                />
-              </div>
+                    ref={plateRef}
+                    className='relative aspect-[1206/504] w-full will-change-transform lg:h-full lg:w-auto lg:max-w-full'
+                >
+                    {/* Bloom sits behind the artwork, so it reads as a halo around
+                        the plate instead of tinting the white lockup red. */}
+                    <div
+                        aria-hidden='true'
+                        className='absolute -left-1/4 top-1/4 h-[60vh] w-[60vh] rounded-full bg-primary/12 blur-[120px]'
+                    />
+
+                    <div ref={plateInnerRef} className='absolute inset-0 will-change-transform lg:overflow-hidden lg:rounded-2xl'>
+                        {/* `contain`, not `cover`. The banner is a wide lockup — face
+                            on the left, logo and tagline on the right — so any crop
+                            loses part of it. */}
+                        <img
+                            src={HERO_STILL}
+                            alt='Ego 2 — Dashuria ka një çmim!'
+                            fetchPriority='high'
+                            className='h-full w-full object-contain object-center'
+                        />
+                        {/* Touch only: the band runs straight into the headline, so it
+                            needs the fade. From lg the plate is a bounded island and a
+                            gradient to black over white artwork just reads as a smudge,
+                            so the edge is left clean and rounded instead. */}
+                        <div
+                            aria-hidden='true'
+                            className='absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background to-transparent lg:hidden'
+                        />
+                    </div>
+                </div>
             </div>
 
             <div className='relative grid gap-10 px-6 pb-[clamp(2.5rem,7vh,5rem)] lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16 lg:px-12'>
                 <div className='flex flex-col gap-6'>
+                    {/* Sized off whichever axis is scarcer. Width alone starved
+                        the plate on short-but-wide viewports: at 1366x620 the
+                        headline claimed enough height to squeeze the banner down
+                        to 262px, a stamp on a 1366px screen. */}
                     <h1
                         ref={nameRef}
-                        className='type-display flex flex-col text-[clamp(3.5rem,15vw,13rem)] text-foreground will-change-transform'
+                        className='type-display flex flex-col text-[clamp(3rem,min(7.5vw,10svh),7rem)] text-foreground will-change-transform'
                     >
                         <SplitChars text='Drilon' />
                         <SplitChars text='Hoxha' />
@@ -184,7 +197,7 @@ export const Hero: FC = (): ReactNode => {
 
                     <div className='hero-rule h-px w-full origin-left bg-primary' />
 
-                    <p className='hero-meta max-w-[46ch] text-base leading-relaxed text-foreground/65'>
+                    <p className='hero-meta max-w-[46ch] text-base leading-relaxed text-foreground/75'>
                         {t.hero.intro}
                     </p>
                 </div>
@@ -197,12 +210,12 @@ export const Hero: FC = (): ReactNode => {
                             <span className='type-meta text-primary-bright'>
                                 {String(index + 1).padStart(2, '0')}
                             </span>
-                            <span className='type-meta text-foreground/80'>{role}</span>
+                            <span className='type-meta text-foreground'>{role}</span>
                         </li>
                     ))}
 
                     <li className='hero-meta mt-4 flex items-center gap-3 border-t border-border pt-4'>
-                        <span className='type-meta text-foreground/40'>
+                        <span className='type-meta text-foreground/55'>
                             {brand.company} — EST. {brand.companyFounded}
                         </span>
                     </li>
@@ -210,10 +223,10 @@ export const Hero: FC = (): ReactNode => {
             </div>
 
             <div className='hero-cue relative flex items-center gap-3 px-6 pb-6 lg:px-12'>
-                <span className='hero-cue-arrow flex size-9 items-center justify-center rounded-full border border-border text-foreground/50'>
+                <span className='hero-cue-arrow flex size-9 items-center justify-center rounded-full border border-border text-foreground/70'>
                     <ArrowDown className='size-3.5' />
                 </span>
-                <span className='type-meta text-foreground/35'>{t.hero.scroll}</span>
+                <span className='type-meta text-foreground/55'>{t.hero.scroll}</span>
             </div>
         </section>
     )
