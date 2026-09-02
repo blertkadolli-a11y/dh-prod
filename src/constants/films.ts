@@ -79,6 +79,16 @@ export const films: Film[] = [
         role: { sq: 'Regjisor · Skenarist', en: 'Director · Writer' },
         videoId: '0XOr7ayHiQI',
         isFullFilm: true
+    },
+    {
+        slug: 'golden-brothers-2',
+        title: 'Golden Brothers 2',
+        year: 2026,
+        yearLabel: '2026',
+        genre: { sq: 'Aksion · Komedi · Dramë', en: 'Action · Comedy · Drama' },
+        role: { sq: 'Regjisor · Skenarist', en: 'Director · Writer' },
+        videoId: 'uoKqqCJvNnY',
+        isFullFilm: true
     }
 ]
 
