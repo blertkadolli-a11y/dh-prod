@@ -12,7 +12,7 @@ export type Language = 'sq' | 'en'
 const sq = {
     nav: {
         filmography: 'Filmografia',
-        upcoming: 'Së shpejti',
+        upcoming: 'Filmi i fundit',
         tickets: 'Bileta',
         media: 'Media',
         contact: 'Kontakt'
@@ -24,7 +24,7 @@ const sq = {
     },
     filmography: {
         eyebrow: 'Filmografia',
-        titleLines: ['Gjashtë tituj.', 'Një dekadë.'],
+        titleLines: ['Shtatë tituj.', 'Një dekadë.'],
         hint: 'Lëviz për të parë',
         swipeHint: 'Rrëshqit për të parë',
         watchTrailer: 'Shiko trailerin',
@@ -33,31 +33,22 @@ const sq = {
         noTrailer: 'Trailer i padisponueshëm'
     },
     upcoming: {
-        eyebrow: 'Së shpejti',
-        tag: 'Në prodhim',
-        body: 'Vazhdimi i Ego. Sapo filmi të jetë gati, do të mund ta shikosh direkt këtu.',
-        cta: 'Njoftomë',
+        eyebrow: 'Filmi i fundit',
+        tag: 'Tani në kinema',
+        body: 'Vazhdimi i Ego ka dalë. Shiko trailerin zyrtar dhe mos e humb filmin në kinema.',
+        cta: 'Shiko trailerin',
         tagline: 'Dashuria ka një çmim!',
-        poster: 'Posteri zyrtar',
-        latest: 'Filmi i fundit',
-        latestCta: 'Shiko'
+        poster: 'Posteri zyrtar'
     },
     tickets: {
         eyebrow: 'Bileta',
-        title: 'Bileta së shpejti',
-        body: 'Ego 2 është ende në prodhim. Sapo të jetë gati, filmi do të mund të blihet dhe të shikohet direkt në këtë faqe — pa kinema, pa radhë. Lër email-in tënd dhe je i pari që e merr vesh.',
-        tag: 'Në prodhim',
-        status: 'Bileta — së shpejti',
-        emailLabel: 'Email',
-        emailPlaceholder: 'ti@shembull.com',
-        notify: 'Njoftomë',
-        sending: 'Duke dërguar…',
-        sentTitle: 'Je në listë.',
-        sentBody: 'Do të të shkruajmë te {email} sapo Ego 2 të jetë i disponueshëm.',
-        another: 'Shto një email tjetër',
-        invalid: 'Shkruaj një email të vlefshëm.',
-        failed: 'Diçka shkoi keq. Provo përsëri.',
-        privacy: 'Vetëm një email, vetëm për Ego 2. Pa spam.'
+        title: 'Bileta në shitje',
+        body: 'Ego 2 është tani në kinema. Bli biletat online — të vijnë menjëherë me email, me kod QR për hyrje.',
+        tag: 'Në kinema',
+        status: 'Bileta — në shitje',
+        trailer: 'Shiko trailerin',
+        cinema: 'Trailer zyrtar',
+        buy: 'Bli bileta'
     },
     media: {
         eyebrow: 'Media & Partneritete',
@@ -150,7 +141,7 @@ const sq = {
 const en: typeof sq = {
     nav: {
         filmography: 'Filmography',
-        upcoming: 'Coming Soon',
+        upcoming: 'Latest film',
         tickets: 'Tickets',
         media: 'Media',
         contact: 'Contact'
@@ -162,7 +153,7 @@ const en: typeof sq = {
     },
     filmography: {
         eyebrow: 'Filmography',
-        titleLines: ['Six titles.', 'One decade.'],
+        titleLines: ['Seven titles.', 'One decade.'],
         hint: 'Scroll to explore',
         swipeHint: 'Swipe to explore',
         watchTrailer: 'Watch trailer',
@@ -171,31 +162,22 @@ const en: typeof sq = {
         noTrailer: 'Trailer unavailable'
     },
     upcoming: {
-        eyebrow: 'Coming soon',
-        tag: 'In production',
-        body: 'The sequel to Ego. The moment the film is ready, you will be able to watch it right here.',
-        cta: 'Notify me',
+        eyebrow: 'Latest film',
+        tag: 'Now in cinemas',
+        body: 'The sequel to Ego is out. Watch the official trailer and catch the film in cinemas.',
+        cta: 'Watch trailer',
         tagline: 'Dashuria ka një çmim!',
-        poster: 'Official poster',
-        latest: 'Latest film',
-        latestCta: 'View'
+        poster: 'Official poster'
     },
     tickets: {
         eyebrow: 'Tickets',
-        title: 'Tickets coming soon',
-        body: 'Ego 2 is still in production. The moment it is ready, the film will be available to buy and watch right here on this site — no cinema, no queue. Leave your email and you will be the first to know.',
-        tag: 'In production',
-        status: 'Tickets — coming soon',
-        emailLabel: 'Email',
-        emailPlaceholder: 'you@example.com',
-        notify: 'Notify me',
-        sending: 'Sending…',
-        sentTitle: "You're on the list.",
-        sentBody: 'We will write to {email} as soon as Ego 2 is available.',
-        another: 'Add another email',
-        invalid: 'Enter a valid email address.',
-        failed: 'Something went wrong. Please try again.',
-        privacy: 'One email, only about Ego 2. No spam.'
+        title: 'Tickets on sale',
+        body: 'Ego 2 is now in cinemas. Buy your tickets online — they arrive by email straight away, with a QR code for entry.',
+        tag: 'In cinemas',
+        status: 'Tickets — on sale',
+        trailer: 'Watch trailer',
+        cinema: 'Official trailer',
+        buy: 'Buy tickets'
     },
     media: {
         eyebrow: 'Media & Partnerships',

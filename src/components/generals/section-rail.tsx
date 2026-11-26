@@ -16,7 +16,9 @@ import { cn } from '@/lib/utils'
  */
 export const SectionRail: FC = (): ReactNode => {
     const { t } = useLanguage()
-    const [active, setActive] = useState<string>(navLinks[0].href)
+
+    // `null` means no section owns the middle of the screen — see below.
+    const [active, setActive] = useState<string | null>(null)
 
     useEffect(() => {
         const sections = navLinks
@@ -25,13 +27,22 @@ export const SectionRail: FC = (): ReactNode => {
 
         if (sections.length === 0) return
 
+        // Ratios are kept across callbacks because an observer only reports the
+        // entries that changed, not every section's current state.
+        const ratios = new Map<string, number>()
+
         const observer = new IntersectionObserver(
             entries => {
-                const visible = entries
-                    .filter(entry => entry.isIntersecting)
-                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+                entries.forEach(entry => {
+                    const id = `#${entry.target.id}`
 
-                if (visible) setActive(`#${visible.target.id}`)
+                    if (entry.isIntersecting) ratios.set(id, entry.intersectionRatio)
+                    else ratios.delete(id)
+                })
+
+                const best = [...ratios.entries()].sort((a, b) => b[1] - a[1])[0]
+
+                setActive(best ? best[0] : null)
             },
             // A band across the middle of the viewport, so the active item
             // changes when a section actually takes over the screen.
@@ -44,9 +55,19 @@ export const SectionRail: FC = (): ReactNode => {
     }, [])
 
     return (
+        // The hero is not one of the observed sections, so nothing owns the band
+        // while it fills the screen and the rail hides instead of pointing at
+        // Filmografia. It used to default to the first link and sit lit up over
+        // the hero — which, once the Ego 2 banner was widened to the right
+        // gutter, printed "Filmografia 01" straight across the artwork.
         <nav
             aria-label='Section navigation'
-            className='pointer-events-none fixed top-1/2 right-6 z-[85] hidden -translate-y-1/2 flex-col items-end gap-4 xl:flex'
+            aria-hidden={active ? undefined : 'true'}
+            className={cn(
+                'pointer-events-none fixed top-1/2 right-6 z-[85] hidden -translate-y-1/2 flex-col items-end gap-4 xl:flex',
+                'transition-opacity duration-500 ease-out',
+                active ? 'opacity-100' : 'opacity-0'
+            )}
         >
             {navLinks.map((link, index) => {
                 const current = active === link.href
@@ -56,7 +77,12 @@ export const SectionRail: FC = (): ReactNode => {
                         key={link.key}
                         href={link.href}
                         data-cursor-hover
-                        className='group pointer-events-auto flex items-center gap-3 focus-visible:outline-none'
+                        tabIndex={active ? undefined : -1}
+                        className={cn(
+                            'group flex items-center gap-3 focus-visible:outline-none',
+                            // Faded out over the hero, so it must not stay clickable.
+                            active ? 'pointer-events-auto' : 'pointer-events-none'
+                        )}
                     >
                         <span
                             className={cn(

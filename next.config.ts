@@ -16,7 +16,13 @@ const nextConfig: NextConfig = {
 
     experimental: {
         optimizePackageImports: ['lucide-react']
-    }
+    },
+
+    // Dev server only (ignored by `next build`): lets a phone on the same
+    // Wi-Fi load the site from this Mac's LAN address, to test tickets and the
+    // QR codes on a real device. A wildcard because the router can hand the Mac
+    // a new address; SITE_URL in .env.local still has to match the current one.
+    allowedDevOrigins: ['192.168.*.*']
 
     // Removed, all inherited from the boilerplate's original host and wrong for
     // Vercel:

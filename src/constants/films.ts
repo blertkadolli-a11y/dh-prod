@@ -7,6 +7,8 @@
  * see the note on aspect ratio in that module.
  */
 
+import { stillFor } from '@/lib/youtube'
+
 export interface Film {
     slug: string
     title: string
@@ -89,12 +91,37 @@ export const films: Film[] = [
         role: { sq: 'Regjisor · Skenarist', en: 'Director · Writer' },
         videoId: 'uoKqqCJvNnY',
         isFullFilm: true
+    },
+    {
+        slug: 'ego-2',
+        title: 'Ego 2',
+        year: 2026,
+        yearLabel: '2026',
+        genre: { sq: 'Aksion · Dramë', en: 'Action · Drama' },
+        role: { sq: 'Regjisor · Aktor', en: 'Director · Actor' },
+        videoId: 'csdl_rZX3PA',
+        note: {
+            sq: 'Tani në kinema',
+            en: 'Now in cinemas'
+        }
     }
 ]
 
-/** Ego 2 — confirmed in production, no release window from the client yet. */
+/**
+ * Ego 2 — released.
+ *
+ * The spotlight and the Bileta section both front this one title, so they read
+ * it off the film's own entry above rather than repeating the id: changing the
+ * trailer in one place changes it everywhere.
+ */
+const ego2 = films.find(film => film.slug === 'ego-2') as Film
+
 export const upcoming = {
-    title: 'Ego 2',
-    videoId: undefined as string | undefined,
-    poster: undefined as string | undefined
+    title: ego2.title,
+    videoId: ego2.videoId,
+    /** The cached 16:9 trailer frame, same asset the film's card uses. */
+    still: stillFor(ego2),
+    /** Portrait key art. Spotlight only — a 4035:5949 plate would be cropped
+        to nothing inside the 16:10 reel card. */
+    poster: '/ego2-poster.jpg'
 }

@@ -22,12 +22,9 @@ export const siteConfig: SiteConfig = {
 }
 
 /**
- * While true the site emits `noindex, nofollow`.
- *
- * This matters more than usual here: the screening dates in
- * `src/constants/screenings.ts` are invented. If a search engine indexed this
- * preview, fabricated Ego 2 premiere dates would be attributed to a real
- * filmmaker and a real film. Set to false only when the real schedule is in.
+ * While true the site emits `noindex, nofollow` (and `public/robots.txt`
+ * blocks crawlers). Keep it on until launch day: set it to false and delete
+ * robots.txt once the real screenings are published in the ticket admin.
  */
 export const IS_DEMO = true
 
@@ -54,9 +51,11 @@ export const brand = {
  */
 const YEARS_ON_SCREEN = 11
 
+// Instagram follower counts as shown publicly on 26 Nov 2026: @drilonhoxha
+// 390K, @d.hproduction 16.6K (rounded to 17K; the counter animates whole numbers).
 export const reachStats = [
-    { value: 340, suffix: 'K', label: { sq: 'Ndjekës personalë', en: 'Personal following' } },
-    { value: 19, suffix: 'K', label: { sq: 'D.H Production', en: 'D.H Production' } },
+    { value: 390, suffix: 'K', label: { sq: 'Ndjekës personalë', en: 'Personal following' } },
+    { value: 17, suffix: 'K', label: { sq: 'D.H Production', en: 'D.H Production' } },
     // Derived, so removing or adding a film can never leave this stale.
     { value: films.length, suffix: '', label: { sq: 'Tituj', en: 'Titles' } },
     { value: YEARS_ON_SCREEN, suffix: '', label: { sq: 'Vite në ekran', en: 'Years on screen' } }

@@ -137,20 +137,27 @@ export const Hero: FC = (): ReactNode => {
                 straddled the artwork's bottom edge — half the list on white, half
                 on black, unreadable in either colour.
 
-                The plate is therefore in flow rather than absolute, taking the
-                space the type does not use (`flex-1` + `min-h-0`). A fixed svh
-                cap was tried first and still collided at 1024x700, because the
-                type block grows as a share of a shorter viewport while a fixed
-                cap does not. Sizing off the leftover space makes the overlap
-                structurally impossible at any height.
+                Two columns from lg — type left, banner right — is what keeps them
+                apart now. The plate used to be sized off whatever height the type
+                left over, which made the overlap impossible but traded it for a
+                worse problem: on a short, wide window (measured 1440x699) only
+                280px of height remained, the locked 1206:504 ratio pulled the
+                width down to 671px, and 772px of the row sat empty beside it.
+                Splitting the row instead means neither element is sized off the
+                other's leftovers, and the dead space is gone at any height.
 
-                Below lg it stays a full-bleed band under the fixed header
-                (measured 85px tall); from lg it is height-driven and left-aligned
-                to the headline. */}
-            <div className='flex min-h-0 flex-1 items-start justify-center pb-8 pt-24 lg:items-center lg:justify-start lg:px-12 lg:pb-12 lg:pt-28'>
+                Below lg this is still one stack — a full-bleed band under the
+                fixed header (measured 85px tall), then the type — so the touch
+                layout is unchanged. The plate stays first in the DOM for that
+                order and is placed into the right-hand column from lg. */}
+            <div className='grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] gap-8 pb-8 pt-24 lg:grid-cols-2 lg:grid-rows-none lg:items-center lg:gap-16 lg:px-12 lg:pb-12 lg:pt-28'>
+                {/* On a stacked layout the banner's row is the one that gives:
+                    `minmax(0,1fr)` lets it shrink and be cropped by the section's
+                    overflow on a short phone, while the type row stays `auto` and
+                    is never cut. Both sit in a single row from lg. */}
                 <div
                     ref={plateRef}
-                    className='relative aspect-[1206/504] w-full will-change-transform lg:h-full lg:w-auto lg:max-w-full'
+                    className='relative aspect-[1206/504] w-full self-start will-change-transform lg:col-start-2 lg:row-start-1 lg:self-center'
                 >
                     {/* Bloom sits behind the artwork, so it reads as a halo around
                         the plate instead of tinting the white lockup red. */}
@@ -179,14 +186,10 @@ export const Hero: FC = (): ReactNode => {
                         />
                     </div>
                 </div>
-            </div>
 
-            <div className='relative grid gap-10 px-6 pb-[clamp(2.5rem,7vh,5rem)] lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16 lg:px-12'>
-                <div className='flex flex-col gap-6'>
-                    {/* Sized off whichever axis is scarcer. Width alone starved
-                        the plate on short-but-wide viewports: at 1366x620 the
-                        headline claimed enough height to squeeze the banner down
-                        to 262px, a stamp on a 1366px screen. */}
+                {/* Gutter is on this column rather than the grid, so the banner
+                    can still run edge to edge on touch. */}
+                <div className='flex min-w-0 flex-col gap-6 px-6 lg:col-start-1 lg:row-start-1 lg:px-0'>
                     <h1
                         ref={nameRef}
                         className='type-display flex flex-col text-[clamp(3rem,min(7.5vw,10svh),7rem)] text-foreground will-change-transform'
@@ -200,26 +203,27 @@ export const Hero: FC = (): ReactNode => {
                     <p className='hero-meta max-w-[46ch] text-base leading-relaxed text-foreground/75'>
                         {t.hero.intro}
                     </p>
-                </div>
 
-                {/* Numbered role column — the production-sheet register, echoed
-                    from the film cards. */}
-                <ul className='flex flex-col gap-2.5 lg:items-end'>
-                    {roles.map((role, index) => (
-                        <li key={role} className='hero-meta flex items-center gap-3'>
-                            <span className='type-meta text-primary-bright'>
-                                {String(index + 1).padStart(2, '0')}
+                    {/* Numbered roles — the production-sheet register, echoed from
+                        the film cards. Left-aligned now that they sit under the
+                        intro rather than in their own right-hand column. */}
+                    <ul className='mt-2 flex flex-col gap-2.5'>
+                        {roles.map((role, index) => (
+                            <li key={role} className='hero-meta flex items-center gap-3'>
+                                <span className='type-meta text-primary-bright'>
+                                    {String(index + 1).padStart(2, '0')}
+                                </span>
+                                <span className='type-meta text-foreground'>{role}</span>
+                            </li>
+                        ))}
+
+                        <li className='hero-meta mt-3 flex items-center gap-3 border-t border-border pt-4'>
+                            <span className='type-meta text-foreground/55'>
+                                {brand.company} — EST. {brand.companyFounded}
                             </span>
-                            <span className='type-meta text-foreground'>{role}</span>
                         </li>
-                    ))}
-
-                    <li className='hero-meta mt-4 flex items-center gap-3 border-t border-border pt-4'>
-                        <span className='type-meta text-foreground/55'>
-                            {brand.company} — EST. {brand.companyFounded}
-                        </span>
-                    </li>
-                </ul>
+                    </ul>
+                </div>
             </div>
 
             <div className='hero-cue relative flex items-center gap-3 px-6 pb-6 lg:px-12'>
